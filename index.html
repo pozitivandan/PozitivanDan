@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pozitivan Dan — Sve o turskim serijama, filmovima i glumcima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --midnight:#0f1c2e;
+    --midnight-deep:#0a1420;
+    --nazar-blue:#2f7fc1;
+    --nazar-blue-bright:#5fb3e0;
+    --tulip-red:#c0392b;
+    --gold:#d4af37;
+    --cream:#f3ede1;
+    --cream-dim:#c9c2b3;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--midnight);
+    color:var(--cream);
+    font-family:'Manrope', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* Iznik-tile inspired ambient background */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(47,127,193,0.12), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(192,57,43,0.10), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(212,175,55,0.08), transparent 50%),
+      var(--midnight-deep);
+    z-index:-2;
+  }
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(212,175,55,0.03) 0, rgba(212,175,55,0.03) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(-45deg, rgba(47,127,193,0.03) 0, rgba(47,127,193,0.03) 1px, transparent 1px, transparent 40px);
+    z-index:-1;
+  }
+
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---- HERO ---- */
+  header{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 24px 40px;
+    position:relative;
+  }
+
+  .nazar{
+    width:74px;
+    height:74px;
+    margin-bottom:28px;
+    animation:float 5s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .nazar{ animation:none; }
+  }
+
+  .eyebrow{
+    font-family:'Manrope', sans-serif;
+    font-size:0.78rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--nazar-blue-bright);
+    margin-bottom:18px;
+    font-weight:600;
+  }
+
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:clamp(3rem, 11vw, 5.2rem);
+    letter-spacing:0.01em;
+    line-height:1.05;
+    background:linear-gradient(100deg, var(--cream) 30%, var(--gold) 55%, var(--cream) 75%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .tagline{
+    margin-top:22px;
+    font-size:clamp(1.05rem, 3vw, 1.3rem);
+    color:var(--cream-dim);
+    max-width:480px;
+    font-weight:400;
+  }
+
+  .tagline strong{
+    color:var(--nazar-blue-bright);
+    font-weight:600;
+  }
+
+  .scroll-hint{
+    position:absolute;
+    bottom:36px;
+    font-size:0.75rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+    opacity:0.6;
+  }
+
+  /* ---- DIVIDER ---- */
+  .tulip-divider{
+    display:flex;
+    justify-content:center;
+    padding:8px 0 56px;
+    opacity:0.85;
+  }
+
+  /* ---- ABOUT ---- */
+  section.about{
+    padding:20px 0 70px;
+    text-align:center;
+  }
+  .about p{
+    font-size:1.08rem;
+    color:var(--cream-dim);
+    max-width:520px;
+    margin:0 auto;
+  }
+  .about p + p{ margin-top:16px; }
+  .about .accent{
+    color:var(--cream);
+    font-weight:600;
+  }
+
+  /* ---- LINKS ---- */
+  section.links{
+    padding:10px 0 100px;
+  }
+  .links h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:2rem;
+    font-weight:600;
+    text-align:center;
+    color:var(--cream);
+    margin-bottom:8px;
+  }
+  .links .sub{
+    text-align:center;
+    color:var(--cream-dim);
+    font-size:0.95rem;
+    margin-bottom:40px;
+  }
+
+  .link-list{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .link-card{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:20px 22px;
+    border-radius:14px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(212,175,55,0.18);
+    text-decoration:none;
+    color:var(--cream);
+    transition:transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+  .link-card:hover, .link-card:focus-visible{
+    transform:translateY(-3px);
+    border-color:var(--gold);
+    background:rgba(255,255,255,0.06);
+    outline:none;
+  }
+  .link-card:focus-visible{
+    outline:2px solid var(--nazar-blue-bright);
+    outline-offset:2px;
+  }
+
+  .link-icon{
+    flex:0 0 46px;
+    width:46px;
+    height:46px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .link-icon svg{ width:22px; height:22px; }
+
+  .yt .link-icon{ background:rgba(192,57,43,0.18); }
+  .yt .link-icon svg{ fill:#e05a4a; }
+  .fb .link-icon{ background:rgba(47,127,193,0.18); }
+  .fb .link-icon svg{ fill:var(--nazar-blue-bright); }
+  .ig .link-icon{ background:rgba(212,175,55,0.18); }
+  .ig .link-icon svg{ fill:var(--gold); }
+
+  .link-text{ flex:1; text-align:left; }
+  .link-name{ font-weight:700; font-size:1.05rem; }
+  .link-platform{ font-size:0.82rem; color:var(--cream-dim); margin-top:2px; }
+
+  .arrow{
+    color:var(--cream-dim);
+    font-size:1.3rem;
+    flex:0 0 auto;
+  }
+
+  /* ---- FOOTER ---- */
+  footer{
+    padding:40px 24px 50px;
+    text-align:center;
+    color:var(--cream-dim);
+    font-size:0.82rem;
+    border-top:1px solid rgba(212,175,55,0.12);
+  }
+  footer .brand{
+    color:var(--gold);
+    font-weight:600;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="nazar" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="48" fill="#1a2f47"/>
+    <circle cx="50" cy="50" r="40" fill="#2f7fc1"/>
+    <circle cx="50" cy="50" r="28" fill="#f3ede1"/>
+    <circle cx="50" cy="50" r="18" fill="#2f7fc1"/>
+    <circle cx="50" cy="50" r="9" fill="#0f1c2e"/>
+    <circle cx="46" cy="46" r="3" fill="#f3ede1" opacity="0.6"/>
+  </svg>
+  <p class="eyebrow">Dobrodošli</p>
+  <h1>Pozitivan Dan</h1>
+  <p class="tagline">Vaš vodič kroz svet <strong>turskih serija, filmova i glumaca</strong> — recenzije, novosti i preporuke, na jednom mestu.</p>
+  <span class="scroll-hint">↓ Scroll</span>
+</header>
+
+<div class="wrap">
+
+  <div class="tulip-divider" aria-hidden="true">
+    <svg width="40" height="40" viewBox="0 0 40 40">
+      <path d="M20 8 C14 8 12 16 20 26 C28 16 26 8 20 8 Z" fill="#c0392b" opacity="0.85"/>
+      <path d="M20 26 L20 34" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <section class="about">
+    <p>Pratite <span class="accent">Pozitivan Dan</span> za sve što vas zanima o omiljenim turskim serijama i filmovima — od najnovijih epizoda do priča o glumcima koji ih oživljavaju.</p>
+    <p>Pozitivna energija, iskrena mišljenja i ljubav prema turskoj kinematografiji — svaki dan.</p>
+  </section>
+
+  <section class="links">
+    <h2>Zaprati me</h2>
+    <p class="sub">Sadržaj svaki dan na sve tri platforme</p>
+    <div class="link-list">
+
+      <a class="link-card yt" href="https://www.youtube.com/@PozitivanDan" target="_blank" rel="noopener">
+        <span class="link-icon">
+          <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+        </span>
+        <span class="link-text">
+          <span class="link-name">PozitivanDan</span>
+          <span class="link-platform">YouTube — video sadržaj i recenzije</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card fb" href="https://www.facebook.com/pozitivan.dan.92" target="_blank" rel="noopener">
+        <span class="link-icon">
+          <svg viewBox="0 0 24 24"><path d="M13.5 22v-8.4h2.8l.4-3.3h-3.2V8.1c0-.95.26-1.6 1.63-1.6H17V3.5c-.29-.04-1.28-.13-2.44-.13-2.42 0-4.07 1.48-4.07 4.19v2.34H7.7v3.3h2.8V22h3Z"/></svg>
+        </span>
+        <span class="link-text">
+          <span class="link-name">Pozitivan Dan</span>
+          <span class="link-platform">Facebook — zajednica i diskusije</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card ig" href="https://www.instagram.com/PozitivanDan" target="_blank" rel="noopener">
+        <span class="link-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2.1.26 2.8.55.75.3 1.36.7 1.98 1.32.62.62 1 1.22 1.32 1.98.3.7.5 1.6.55 2.8.06 1.27.07 1.67.07 4.9s0 3.6-.07 4.9c-.06 1.2-.26 2.1-.55 2.8-.3.75-.7 1.36-1.32 1.98a5.6 5.6 0 0 1-1.98 1.32c-.7.3-1.6.5-2.8.55-1.27.06-1.67.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-2.1-.26-2.8-.55a5.6 5.6 0 0 1-1.98-1.32 5.6 5.6 0 0 1-1.32-1.98c-.3-.7-.5-1.6-.55-2.8C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.26-2.1.55-2.8.3-.75.7-1.36 1.32-1.98A5.6 5.6 0 0 1 6.12 .9c.7-.3 1.6-.5 2.8-.55C10.2 2.2 10.6 2.2 12 2.2Zm0 1.98c-3.16 0-3.53 0-4.78.07-.96.04-1.48.2-1.82.34-.46.18-.79.4-1.13.74-.34.34-.56.67-.74 1.13-.14.34-.3.86-.34 1.82C3.12 8.47 3.12 8.84 3.12 12s0 3.53.07 4.78c.04.96.2 1.48.34 1.82.18.46.4.79.74 1.13.34.34.67.56 1.13.74.34.14.86.3 1.82.34 1.25.06 1.62.07 4.78.07s3.53 0 4.78-.07c.96-.04 1.48-.2 1.82-.34.46-.18.79-.4 1.13-.74.34-.34.56-.67.74-1.13.14-.34.3-.86.34-1.82.06-1.25.07-1.62.07-4.78s0-3.53-.07-4.78c-.04-.96-.2-1.48-.34-1.82a3 3 0 0 0-.74-1.13 3 3 0 0 0-1.13-.74c-.34-.14-.86-.3-1.82-.34C15.53 4.18 15.16 4.18 12 4.18Zm0 3.37a4.45 4.45 0 1 1 0 8.9 4.45 4.45 0 0 1 0-8.9Zm0 1.98a2.47 2.47 0 1 0 0 4.94 2.47 2.47 0 0 0 0-4.94Zm4.63-2.2a1.04 1.04 0 1 1 0 2.08 1.04 1.04 0 0 1 0-2.08Z"/></svg>
+        </span>
+        <span class="link-text">
+          <span class="link-name">Pozitivan Dan</span>
+          <span class="link-platform">Instagram — priče i zakulisje</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p><span class="brand">Pozitivan Dan</span> · Sve o turskim serijama, filmovima i glumcima</p>
+</footer>
+
+</body>
+</html>
